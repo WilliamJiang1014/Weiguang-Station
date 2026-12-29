@@ -1,0 +1,18 @@
+<view class="filters">
+  <view wx:for="{{types}}" wx:key="type" class="pill {{item.type===selectedCategory?'active':''}}" bindtap="selectCategory" data-category="{{item.type}}">{{item.typeName}}</view>
+</view>
+<view class="pad">
+  <view wx:for="{{favorites}}" wx:key="_id" class="box card" bindtap="viewFavoriteDetail" data-item="{{item}}">
+    <view class="row gap">
+      <image class="photo" mode="aspectFill" src="{{item.station_photoUrl}}"/>
+      <view class="flex">
+        <view class="line"><text class="label">{{item.typeName}}</text><view class="remove center" catchtap="removeFavorite" data-id="{{item._id}}" aria-label="Remove bookmark"><image class="icon" src="/art/save-on.png"/></view></view>
+        <view class="strong">{{item.station_name}}</view>
+        <view class="dim">{{item.station_address}}</view>
+      </view>
+    </view>
+    <view class="line foot"><view class="row dim"><image class="small" src="/art/clock.png"/>{{item.station_serviceTime}}</view><view class="link row" catchtap="navigateToFavorite" data-item="{{item}}"><image class="small" src="/art/route-on.png"/>Directions</view></view>
+  </view>
+  <view wx:if="{{showEmpty}}" class="footer">No saved places in this category.</view>
+  <view bindtap="goToMap" class="link center">Explore the map  ›</view>
+</view>

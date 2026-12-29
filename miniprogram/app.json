@@ -1,0 +1,42 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/announcements/announcements",
+    "pages/announcement-detail/announcement-detail",
+    "pages/map/map",
+    "pages/station-detail/station-detail",
+    "pages/profile/profile",
+    "pages/edit-profile/edit-profile",
+    "pages/favorite/favorite"
+  ],
+  "window": {
+    "backgroundColor": "#FAF9F6",
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#FAF9F6",
+    "navigationBarTitleText": "Weiguang Station",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "color": "#616C66",
+    "selectedColor": "#DC6228",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "Home",
+        "iconPath": "art/home.png",
+        "selectedIconPath": "art/home-on.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "Profile",
+        "iconPath": "art/person.png",
+        "selectedIconPath": "art/person-on.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}

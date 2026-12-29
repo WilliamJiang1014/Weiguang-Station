@@ -1,0 +1,12 @@
+.box {
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+.title {
+  margin-top: 20rpx;
+}
+.top {
+  position: fixed;
+  right: 30rpx;
+  bottom: 72rpx;
+}

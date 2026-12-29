@@ -1,0 +1,6 @@
+<view class="pad"><view class="box">
+  <view class="kicker">COMMUNITY NEWS</view>
+  <view class="h1">{{announcementTitle}}</view>
+  <view class="dim">Weiguang Station  ·  {{publishTime}}</view>
+  <text class="body">{{announcementContent}}</text>
+</view></view>

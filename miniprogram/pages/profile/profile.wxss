@@ -1,0 +1,29 @@
+.user {
+  padding: 44rpx 30rpx;
+  background: #fff0db;
+}
+.ava {
+  background: white;
+}
+.h1,
+.dim {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.dim {
+  margin-top: 10rpx;
+}
+.menu {
+  margin: 0 32rpx;
+  padding: 36rpx 0;
+}
+.menu + .menu {
+  border-top: 2rpx solid #f1eee9;
+}
+.kicker {
+  margin: 58rpx 8rpx 22rpx;
+}
+.link {
+  margin-top: 48rpx;
+}

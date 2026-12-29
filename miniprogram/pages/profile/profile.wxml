@@ -1,0 +1,14 @@
+<view class="pad">
+  <view class="box line gap user" bindtap="{{isLoggedIn?'editProfile':'login'}}">
+    <view class="ava center">{{isLoggedIn?initial:'?'}}</view>
+    <view class="flex"><view class="h1">{{isLoggedIn?userInfo.nickName:'Sign in'}}</view><view class="dim">{{isLoggedIn?userInfo.description:'Access your saved places'}}</view><view class="dim" wx:if="{{isLoggedIn}}">Member for {{serviceDays}} days</view></view>
+    <image class="small" src="/art/right.png"/>
+  </view>
+  <view class="kicker">My account</view>
+  <view class="box">
+    <view class="row gap menu" bindtap="goToFavorite"><image class="icon" src="/art/save-on.png"/><text class="strong flex">Saved places</text><text wx:if="{{isLoggedIn}}" class="label">{{count}}</text><image class="small" src="/art/right.png"/></view>
+    <view class="row gap menu" bindtap="editProfile"><image class="icon" src="/art/person-on.png"/><text class="strong flex">Edit profile</text><image class="small" src="/art/right.png"/></view>
+    <view class="row gap menu" bindtap="goToFeedback"><image class="icon" src="/art/chat-on.png"/><text class="strong flex">Feedback</text><image class="small" src="/art/right.png"/></view>
+  </view>
+  <view class="link center" wx:if="{{isLoggedIn}}" bindtap="logout">Sign out</view>
+</view>

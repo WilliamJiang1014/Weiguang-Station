@@ -1,0 +1,11 @@
+<view class="pad" wx:if="{{showDetail}}">
+  <image class="cover" src="{{stationInfo.photoUrl}}" mode="aspectFill" bindtap="previewPhoto"/>
+  <view class="label">{{stationInfo.typeName}}</view>
+  <view class="h1">{{stationInfo.name}}</view>
+  <view class="row gap"><image class="icon" src="/art/pin.png"/>{{stationInfo.address}}</view>
+  <view class="row gap"><image class="icon" src="/art/clock.png"/>{{stationInfo.serviceTime}}</view>
+  <view class="box"><view class="strong">Available amenities</view>
+    <view class="amenities"><view class="amenity" wx:for="{{amenities}}" wx:key="0"><image class="icon" src="/art/{{item[0]}}.png"/>{{item[1]}}</view></view></view>
+  <view class="btn gap" bindtap="navigateToStation"><image class="icon" src="/art/route-light.png"/>Directions</view>
+  <view class="footer">Illustrative photo · Sample location</view>
+</view>

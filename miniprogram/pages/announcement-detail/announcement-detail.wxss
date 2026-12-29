@@ -1,0 +1,14 @@
+.box {
+  padding: 42rpx 34rpx;
+}
+.h1 {
+  margin: 24rpx 0;
+}
+.body {
+  display: block;
+  margin-top: 32rpx;
+  border-top: 2rpx solid #eeeae5;
+  padding-top: 28rpx;
+  line-height: 1.68;
+  font-size: 31rpx;
+}

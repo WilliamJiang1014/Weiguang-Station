@@ -1,0 +1,163 @@
+<scroll-view class="scrollarea" scroll-y type="list">
+  <view class="container">
+
+
+    <view class="avatar-section">
+      <view class="avatar-edit-wrapper">
+        <view class="avatar-container">
+          <view class="ava center">{{initial}}</view>
+        </view>
+      </view>
+    </view>
+
+
+    <view class="info-section">
+
+
+
+
+        <view class="info-item" bindtap="editNickname" hover-class="info-item-hover" hover-stay-time="100">
+         <view class="info-label">
+           <text class="label-text">Name</text>
+           <text class="label-required">*</text>
+         </view>
+         <view class="info-content">
+           <text class="content-text {{!userInfo.nickName ? 'content-placeholder' : ''}}">{{userInfo.nickName || 'Enter a name'}}</text>
+           <text class="arrow-right">›</text>
+         </view>
+       </view>
+
+
+        <view class="info-item" bindtap="editGender" hover-class="info-item-hover" hover-stay-time="100">
+         <view class="info-label">
+           <text class="label-text">Gender</text>
+           <text class="label-required">*</text>
+         </view>
+         <view class="info-content">
+           <text class="content-text {{!userInfo.gender ? 'content-placeholder' : ''}}">{{userInfo.gender || 'Select'}}</text>
+           <text class="arrow-right">›</text>
+         </view>
+       </view>
+
+
+        <view class="info-item" bindtap="editAge" hover-class="info-item-hover" hover-stay-time="100">
+          <view class="info-label">
+            <text class="label-text">Age</text>
+          </view>
+          <view class="info-content">
+            <text class="content-text {{!userInfo.age ? 'content-placeholder' : ''}}">{{userInfo.age || 'Enter age'}}</text>
+            <text class="arrow-right">›</text>
+          </view>
+        </view>
+
+
+        <view class="info-item">
+          <view class="info-label">
+            <text class="label-text">Phone</text>
+          </view>
+          <view class="info-content">
+            <input class="phone-input" type="number" placeholder="11-digit mobile number" placeholder-style="font-size:26rpx;color:#68736e" value="{{userInfo.phoneNumber}}" bindinput="onPhoneInput" maxlength="11" />
+          </view>
+        </view>
+
+        <view class="phone-error" wx:if="{{phoneError}}">
+          <text class="error-text">{{phoneError}}</text>
+        </view>
+
+
+        <view class="info-item" bindtap="editDescription" hover-class="info-item-hover" hover-stay-time="100">
+         <view class="info-label">
+           <text class="label-text">Bio</text>
+         </view>
+         <view class="info-content">
+           <text class="content-text {{!userInfo.description ? 'content-placeholder' : ''}}">{{userInfo.description || 'Add a short bio'}}</text>
+           <text class="arrow-right">›</text>
+         </view>
+       </view>
+
+    </view>
+
+
+    <view class="save-section">
+      <button class="save-btn" bindtap="saveProfile" hover-class="save-btn-hover">Save changes</button>
+    </view>
+
+  </view>
+</scroll-view>
+
+
+<view class="edit-modal" wx:if="{{showNicknameModal}}" bindtap="hideModal">
+  <view class="modal-content" catchtap="stopPropagation">
+    <view class="modal-header">
+      <text class="modal-title">Edit name</text>
+      <view class="close-btn" bindtap="hideModal">×</view>
+    </view>
+    <view class="modal-body">
+      <input type="text" class="nickname-edit-input" placeholder="Enter a name" value="{{tempNickname}}" bind:input="onNicknameInput" maxlength="20" />
+    </view>
+    <view class="modal-footer">
+      <button class="modal-cancel-btn" bindtap="hideModal">Cancel</button>
+      <button class="modal-confirm-btn" bindtap="confirmNickname">Done</button>
+    </view>
+  </view>
+</view>
+
+
+<view class="edit-modal" wx:if="{{showGenderModal}}" bindtap="hideModal">
+  <view class="modal-content" catchtap="stopPropagation">
+    <view class="modal-header">
+      <text class="modal-title">Gender</text>
+      <view class="close-btn" bindtap="hideModal">×</view>
+    </view>
+    <view class="modal-body">
+      <view class="gender-options">
+        <view class="gender-option {{tempGender === 'Male' ? 'selected' : ''}}" bindtap="selectGender" data-gender="Male">
+          <text class="gender-text">Male</text>
+          <text class="gender-check" wx:if="{{tempGender === 'Male'}}">✓</text>
+        </view>
+        <view class="gender-option {{tempGender === 'Female' ? 'selected' : ''}}" bindtap="selectGender" data-gender="Female">
+          <text class="gender-text">Female</text>
+          <text class="gender-check" wx:if="{{tempGender === 'Female'}}">✓</text>
+        </view>
+      </view>
+    </view>
+    <view class="modal-footer">
+      <button class="modal-cancel-btn" bindtap="hideModal">Cancel</button>
+      <button class="modal-confirm-btn" bindtap="confirmGender">Done</button>
+    </view>
+  </view>
+</view>
+
+
+<view class="edit-modal" wx:if="{{showAgeModal}}" bindtap="hideModal">
+  <view class="modal-content" catchtap="stopPropagation">
+    <view class="modal-header">
+      <text class="modal-title">Edit age</text>
+      <view class="close-btn" bindtap="hideModal">×</view>
+    </view>
+    <view class="modal-body">
+      <input type="number" class="nickname-edit-input" placeholder="Age (1–120)" value="{{tempAge}}" bind:input="onAgeInput" maxlength="3" />
+    </view>
+    <view class="modal-footer">
+      <button class="modal-cancel-btn" bindtap="hideModal">Cancel</button>
+      <button class="modal-confirm-btn" bindtap="confirmAge">Done</button>
+    </view>
+  </view>
+</view>
+
+
+<view class="edit-modal" wx:if="{{showDescModal}}" bindtap="hideModal">
+  <view class="modal-content" catchtap="stopPropagation">
+    <view class="modal-header">
+      <text class="modal-title">Edit bio</text>
+      <view class="close-btn" bindtap="hideModal">×</view>
+    </view>
+    <view class="modal-body">
+      <textarea class="desc-edit-textarea" placeholder="Add a short bio" value="{{tempDescription}}" bind:input="onDescInput" maxlength="100" auto-height></textarea>
+    </view>
+    <view class="modal-footer">
+      <button class="modal-cancel-btn" bindtap="hideModal">Cancel</button>
+      <button class="modal-confirm-btn" bindtap="confirmDescription">Done</button>
+    </view>
+  </view>
+</view>

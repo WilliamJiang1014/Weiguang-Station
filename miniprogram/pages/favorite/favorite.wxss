@@ -1,0 +1,42 @@
+.filters {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12rpx;
+  padding: 20rpx 30rpx 0;
+}
+.pill {
+  text-align: center;
+  padding: 16rpx 0;
+  border-radius: 50rpx;
+  background: #eeede8;
+  font-size: 24rpx;
+  font-weight: 600;
+}
+.active {
+  color: white;
+  background: #234f43;
+}
+.card {
+  padding: 20rpx 26rpx 0;
+  margin-bottom: 22rpx;
+}
+.photo {
+  width: 162rpx;
+  height: 152rpx;
+  border-radius: 20rpx;
+}
+.strong {
+  margin: 4rpx 0;
+}
+.remove {
+  height: 60rpx;
+  width: 60rpx;
+}
+.foot {
+  margin-top: 20rpx;
+  border-top: 2rpx solid #efeee9;
+  padding: 4rpx 0;
+}
+.small {
+  margin-right: 12rpx;
+}

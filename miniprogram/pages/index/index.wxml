@@ -1,0 +1,26 @@
+<view class="pad">
+  <view class="hero" bindtap="{{!isLoggedIn ? 'handleLogin' : ''}}">
+    <image src="/art/street.png" class="scene"/>
+    <view class="copy">
+      <view class="kicker">RIDER SERVICES</view>
+      <view class="hello">{{isLoggedIn?'Hi, '+userInfo.nickName+'!':'Sign in'}}</view>
+      <view class="tagline">Find a place to rest and recharge.</view>
+    </view>
+  </view>
+  <view class="h2 heading">Local services</view>
+  <view class="row gap">
+    <navigator class="box tile" url="/pages/map/map"><view class="circle"><image class="icon" src="/art/map-on.png"/></view>Station map</navigator>
+    <view class="box tile" bindtap="goToContact"><view class="circle"><image class="icon" src="/art/phone-on.png"/></view>Contacts</view>
+    <view class="box tile" bindtap="activity"><view class="circle"><image class="icon" src="/art/calendar-on.png"/></view>Events</view>
+  </view>
+  <view class="line heading"><view class="h2">Community news</view><view class="link" bindtap="goToAnnouncements">View all  ›</view></view>
+  <swiper indicator-dots autoplay interval="5000" circular indicator-active-color="#da6128" indicator-color="#deded8">
+    <swiper-item wx:for="{{announcements}}" wx:key="_id">
+      <view class="box notice" bindtap="onNoticeTap" data-notice="{{item}}">
+        <view class="line"><text class="label">{{item.tag}}</text><text class="dim">{{item.created_at}}</text></view>
+        <view class="line gap headline"><view class="strong flex">{{item.title}}</view><image class="small" src="/art/right.png"/></view>
+        <view class="dim summary">{{item.summary}}</view>
+      </view>
+    </swiper-item>
+  </swiper>
+</view>

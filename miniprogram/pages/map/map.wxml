@@ -1,0 +1,29 @@
+<view class="canvas">
+  <image class="streets" src="/art/plan.png" mode="scaleToFill"/>
+  <view wx:for="{{points}}" wx:key="id" class="marker {{selected===item.id?'chosen':''}}" style="left:{{item.x}}%;top:{{item.y}}%" data-id="{{item.id}}" bindtap="markertap">
+    <view class="dot center"><image class="icon" src="/art/{{item.type}}-light.png"/></view>
+    <view class="tag">{{item.short}}</view>
+  </view>
+  <view class="reset center" bindtap="getPoiData" aria-label="Reset map"><image class="icon" src="/art/focus.png"/></view>
+  <view class="caption">Illustrative map · Sample locations</view>
+</view>
+<view class="bar">
+  <view class="row gap">
+    <view class="box row flex field"><image class="icon" src="/art/search.png" bindtap="searchBySuggestion"/><input class="flex" placeholder="Search places" confirm-type="search" value="{{searchKeyword}}" bindinput="inputSearch" bindfocus="onSearchFocus" bindblur="onSearchBlur" bindconfirm="searchBySuggestion"/></view>
+    <view class="box center filter" bindtap="toggleTypeSelector" aria-label="Filter places"><image class="icon" src="/art/filter.png"/></view>
+  </view>
+  <view wx:if="{{showTypeSelector}}" class="box dropdown">
+    <view wx:for="{{types}}" wx:key="type" class="option line" data-type="{{item.type}}" bindtap="onTypeSelect">{{item.typeName}}<text>{{currentType===item.type?'✓':''}}</text></view>
+  </view>
+  <view wx:if="{{showSuggestions}}" class="box dropdown">
+    <view wx:for="{{searchSuggestions}}" wx:key="id" class="option" data-suggestion="{{item}}" bindtap="selectSuggestion">{{item.name}} · {{item.address}}</view>
+    <view class="option dim" wx:if="{{!searchSuggestions.length}}">No matches</view>
+  </view>
+</view>
+<view class="panel">
+  <view class="line gap">
+    <view class="flex" bindtap="goToDetail"><view class="h2">{{textData.name}}  ›</view><view class="dim">{{textData.desc}}</view></view>
+    <view class="circle" bindtap="toggleFavorite" aria-label="Toggle bookmark"><image class="icon" src="{{isFavorited?'/art/save-on.png':'/art/save.png'}}"/></view>
+  </view>
+  <view class="row gap actions"><view class="btn more flex" bindtap="goToDetail">Details</view><view class="btn flex" bindtap="startNavigation">Directions</view></view>
+</view>

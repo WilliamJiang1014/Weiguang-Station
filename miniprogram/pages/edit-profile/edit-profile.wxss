@@ -1,0 +1,228 @@
+.scrollarea {
+  height: 100vh;
+}
+.container {
+  padding: 28rpx 34rpx 80rpx;
+}
+.avatar-section {
+  display: flex;
+  justify-content: center;
+  margin: 14rpx auto 36rpx;
+}
+.ava {
+  background: white;
+}
+.info-section {
+  background: white;
+  border-radius: 30rpx;
+  padding: 0 30rpx;
+}
+.info-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 116rpx;
+  border-bottom: 2rpx solid #f0eee8;
+}
+.info-label {
+  width: 135rpx;
+  font-weight: 600;
+}
+.info-content {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
+  flex: 1;
+  color: #56665e;
+}
+.content-text {
+  max-width: 90%;
+  overflow-wrap: anywhere;
+}
+.arrow-right {
+  margin-left: 18rpx;
+  color: #777;
+  font-size: 40rpx;
+}
+.label-required {
+  display: none;
+}
+.save-btn {
+  background: #cb521f;
+  color: white;
+  border-radius: 24rpx;
+  width: 100% !important;
+  font-size: 30rpx;
+  padding: 24rpx;
+  margin: 38rpx auto;
+}
+.edit-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx;
+}
+
+.modal-content {
+  width: 100%;
+  max-width: 600rpx;
+  background-color: #fff;
+  border-radius: 20rpx;
+  overflow: hidden;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32rpx 40rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.modal-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.close-btn {
+  width: 48rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  color: #999;
+  background-color: #f5f5f5;
+  border-radius: 50%;
+}
+
+.modal-body {
+  padding: 40rpx;
+}
+
+.modal-footer {
+  display: flex;
+  padding: 32rpx 40rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.modal-footer .modal-cancel-btn {
+  margin-right: 20rpx;
+}
+
+.modal-cancel-btn,
+.modal-confirm-btn {
+  flex: 1;
+  padding: 24rpx;
+  border-radius: 12rpx;
+  font-size: 32rpx;
+  border: none;
+}
+
+.modal-cancel-btn {
+  background-color: #f5f5f5;
+  color: #666;
+}
+
+.modal-confirm-btn {
+  background: linear-gradient(135deg, #cb521f 0%, #cb521f 100%);
+  color: #fff;
+}
+
+/* 昵称输入框 */
+.nickname-edit-input {
+  width: 100%;
+  padding: 24rpx;
+  background-color: #f8f9fa;
+  border-radius: 12rpx;
+  font-size: 32rpx;
+  color: #333;
+  border: none;
+}
+
+/* 性别选择 */
+.gender-options {
+  display: flex;
+  flex-direction: column;
+}
+
+.gender-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx;
+  background-color: #f8f9fa;
+  border-radius: 12rpx;
+  transition: all 0.2s ease;
+  margin-bottom: 20rpx;
+}
+
+.gender-options .gender-option:last-child {
+  margin-bottom: 0;
+}
+
+.gender-option.selected {
+  background-color: #e6f3ff;
+  border: 2rpx solid #cb521f;
+}
+
+.gender-text {
+  font-size: 32rpx;
+  color: #333;
+}
+
+.gender-check {
+  font-size: 32rpx;
+  color: #cb521f;
+  font-weight: bold;
+}
+
+/* 个人简介输入框 */
+.desc-edit-textarea {
+  width: 100%;
+  min-height: 200rpx;
+  padding: 24rpx;
+  background-color: #f8f9fa;
+  border-radius: 12rpx;
+  font-size: 32rpx;
+  color: #333;
+  border: none;
+  box-sizing: border-box;
+}
+
+/* 手机号输入框 */
+.phone-input {
+  width: 100%;
+  text-align: right;
+  font-size: 32rpx;
+  color: #333;
+  background: transparent;
+  border: none;
+  outline: none;
+}
+
+.phone-input::placeholder {
+  color: #bbb;
+  font-size: 28rpx;
+}
+
+/* 手机号错误提示 */
+.phone-error {
+  padding: 8rpx 40rpx 0 40rpx;
+  margin-bottom: 20rpx;
+}
+
+.error-text {
+  font-size: 28rpx;
+  color: #ff4757;
+  display: inline-block;
+}

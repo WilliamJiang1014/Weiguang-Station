@@ -1,0 +1,9 @@
+<view class="pad">
+  <view wx:for="{{announcements}}" wx:key="_id" class="box" bindtap="onAnnouncementTap" data-announcement="{{item}}">
+    <view class="line"><text class="label">{{item.tag}}</text><text class="dim">{{item.created_at}}</text></view>
+    <view class="line gap title"><text class="strong flex">{{item.title}}</text><image class="small" src="/art/right.png"/></view>
+  </view>
+  <view wx:if="{{hasMore}}" bindtap="loadMore" class="link center">Load more</view>
+  <view wx:elif="{{!loading}}" class="footer">{{announcements.length?'All caught up':'No announcements yet'}}</view>
+  <view class="circle top" wx:if="{{showBackToTop}}" bindtap="backToTop">↑</view>
+</view>
