@@ -7,7 +7,7 @@ Tongji University × local community service center · July–September 2025
 
 A rider working late needs to know two things before making a detour. Is the station still open? Can I charge my phone there? In conversations with community staff, I learned which updates they wanted to share and which services were hard to find. I built the announcement feed and saved places so people could check for changes and return to useful locations.
 
-Our team launched the Mini Program on WeChat. It ran for about six months. This English edition recreates the experience with local sample data.
+Our team launched the Mini Program on WeChat in September 2025. Over the next six months, it served hundreds of users, covered 30–40 service locations and published more than 20 community announcements. This English edition recreates the experience with local sample data.
 
 `JavaScript` `WXML` `WXSS` `WeChat Cloud Development` `Cloud Functions` `Cloud Database`
 
